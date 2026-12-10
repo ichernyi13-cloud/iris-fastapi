@@ -4,30 +4,49 @@
     <meta charset="utf-8">
     <title>Классификация Ирисов</title>
 </head>
-<body>
-    <h1>Введите параметры цветка</h1>
-    <form action="/predict" method="post">
-        <p>
-            <label>Длина чашелистика:</label>
-            <input type="number" step="0.1" name="sepal_length" required>
-        </p>
-        <p>
-            <label>Ширина чашелистика:</label>
-            <input type="number" step="0.1" name="sepal_width" required>
-        </p>
-        <p>
-            <label>Длина лепестка:</label>
-            <input type="number" step="0.1" name="petal_length" required>
-        </p>
-        <p>
-            <label>Ширина лепестка:</label>
-            <input type="number" step="0.1" name="petal_width" required>
-        </p>
-        <button type="submit">Отправить</button>
-    </form>
+<body style="font-family: Arial, sans-serif;">
 
-    {% if result %}
-        <h2>Результат: {{ result }}</h2>
-    {% endif %}
+    <div style="display: flex; justify-content: center; gap: 50px; margin-top: 50px;">
+
+        <!-- ЛЕВАЯ КОЛОНКА: Форма ФИО -->
+        <div style="text-align: left; border: 1px solid #ccc; padding: 20px; border-radius: 10px; width: 250px;">
+            <h3>Данные студента</h3>
+
+            <form action="/student" method="post">
+                <p>
+                    <label>Фамилия:</label><br>
+                    <input type="text" name="surname" required>
+                </p>
+                <p>
+                    <label>Имя:</label><br>
+                    <input type="text" name="name" required>
+                </p>
+                <p>
+                    <label>Группа:</label><br>
+                    <input type="text" name="group" required>
+                </p>
+
+                <!-- Кнопка без стилей (стандартная) -->
+                <button type="submit">Перейти на страницу студента</button>
+            </form>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Форма цветка -->
+        <div style="text-align: left; border: 1px solid #ccc; padding: 20px; border-radius: 10px; width: 250px;">
+            <h3>Параметры цветка</h3>
+
+            <form action="/predict" method="post">
+                <p><label>Длина чашелистика:</label> <input type="number" step="0.1" name="sepal_length" required></p>
+                <p><label>Ширина чашелистика:</label> <input type="number" step="0.1" name="sepal_width" required></p>
+                <p><label>Длина лепестка:</label> <input type="number" step="0.1" name="petal_length" required></p>
+                <p><label>Ширина лепестка:</label> <input type="number" step="0.1" name="petal_width" required></p>
+
+                <!-- Кнопка без стилей (стандартная) -->
+                <button type="submit">Узнать результат</button>
+            </form>
+        </div>
+
+    </div>
+
 </body>
 </html>

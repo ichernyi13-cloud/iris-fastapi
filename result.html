@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Результат анализа</title>
+</head>
+<body style="text-align: center; font-family: Arial, sans-serif;">
+
+    <!-- Твое имя и группа слева -->
+    <h2 style="color: gray; font-size: 18px; text-align: left; margin-left: 20px;">
+        Студент: Чёрный Иван (Группа 403с9-2)
+    </h2>
+
+    <h1>Результат классификации</h1>
+
+    <h3>Вы ввели следующие параметры:</h3>
+
+    <!-- Вот эта "коробка" центрирует саму себя на странице, но текст внутри неё выровнен по левому краю -->
+    <div style="display: inline-block; text-align: left; font-size: 18px; line-height: 1.8;">
+        <p style="margin: 0;">Длина чашелистика: <b>{{ sl }}</b></p>
+        <p style="margin: 0;">Ширина чашелистика: <b>{{ sw }}</b></p>
+        <p style="margin: 0;">Длина лепестка: <b>{{ pl }}</b></p>
+        <p style="margin: 0;">Ширина лепестка: <b>{{ pw }}</b></p>
+    </div>
+
+    <br><br>
+
+    <h2 style="color: green;">Это ирис вида: {{ result }}</h2>
+
+    <br>
+    <a href="/" style="font-size: 18px;">Вернуться назад</a>
+</body>
+</html>
